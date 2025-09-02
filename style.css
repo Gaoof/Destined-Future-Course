@@ -1,0 +1,405 @@
+/*
+  style.css
+
+  Minimal styling for the blank Hustlers University‑inspired template.
+  The layout is intentionally simple to make it easy to customize. Use
+  modern CSS (flexbox/grid) and utility classes for spacing. Update
+  colors, fonts and spacing to match your brand.
+*/
+
+/* Reset / base styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Container */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.site-header {
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.main-nav a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #333;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.main-nav a:hover {
+  opacity: 0.7;
+}
+
+.login-link {
+  margin-left: 20px;
+}
+
+/* Buttons */
+.primary-btn,
+.ghost-btn {
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  border: none;
+  outline: none;
+  transition: background-color 0.2s ease;
+}
+
+.primary-btn {
+  background-color: #111;
+  color: #fff;
+}
+
+.primary-btn:hover {
+  background-color: #000;
+}
+
+.ghost-btn {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  color: #111;
+}
+
+.ghost-btn:hover {
+  background-color: #f1f1f1;
+}
+
+/* Chat bubble */
+.chat-bubble {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #111;
+  color: #fff;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.chat-bubble:hover {
+  background-color: #000;
+}
+
+/* Sections */
+section {
+  padding: 60px 0;
+}
+
+/* Hero */
+.hero {
+  background-color: #f5f5f5;
+}
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .hero-content {
+    flex-direction: row;
+    text-align: left;
+  }
+  .hero-image {
+    order: 2;
+    flex: 1;
+    margin-left: 40px;
+  }
+  .hero-text {
+    flex: 1;
+  }
+}
+
+/* Badges */
+.badges {
+  margin-top: 10px;
+}
+.badge {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background-color: #fafafa;
+}
+
+/* Grid layouts */
+.grid {
+  display: grid;
+  gap: 30px;
+}
+.two-column {
+  grid-template-columns: 1fr;
+}
+.three-column {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .two-column {
+    grid-template-columns: 1fr 1fr;
+  }
+  .three-column {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Cards and placeholders */
+.card,
+.feature-card,
+.review-card {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.feature-card h3 {
+  margin-top: 0;
+}
+.placeholder {
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 aspect ratio */
+  border: 2px dashed #ddd;
+  border-radius: 8px;
+  position: relative;
+  background-color: #fafafa;
+}
+.placeholder:before {
+  content: "Image";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.8rem;
+  color: #aaa;
+}
+.placeholder-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px dashed #ddd;
+  background-color: #fafafa;
+  position: relative;
+}
+.placeholder-circle:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60%;
+  height: 2px;
+  background-color: #ddd;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+/* Placeholder text (simulate lines) */
+.placeholder-text {
+  margin-top: 15px;
+  height: 80px;
+  border-radius: 4px;
+  border: 2px dashed #eee;
+  background-color: #fafafa;
+  position: relative;
+}
+.placeholder-text::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 5%;
+  width: 90%;
+  height: 12px;
+  background: repeating-linear-gradient(
+    to right,
+    #ddd,
+    #ddd 40px,
+    transparent 40px,
+    transparent 60px
+  );
+  animation: placeholder-stripes 1s linear infinite;
+}
+@keyframes placeholder-stripes {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100px 0;
+  }
+}
+
+/* Lists */
+.list {
+  list-style: disc inside;
+  padding-left: 20px;
+}
+.list li {
+  margin-bottom: 10px;
+}
+
+/* FAQ */
+.faq-item {
+  margin-bottom: 10px;
+}
+.faq-question {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.faq-answer {
+  display: none;
+  padding: 10px;
+  border-left: 2px solid #ddd;
+  margin-left: 10px;
+}
+
+/* Footer */
+.site-footer {
+  background-color: #fff;
+  border-top: 1px solid #eee;
+}
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+@media (min-width: 768px) {
+  .footer-content {
+    flex-direction: row;
+  }
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+}
+.footer-links a {
+  text-decoration: none;
+  font-size: 0.8rem;
+  color: #333;
+}
+.footer-links a:hover {
+  opacity: 0.7;
+}
+.copy {
+  text-align: center;
+  padding: 10px 0;
+  font-size: 0.7rem;
+  color: #777;
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: none;
+  z-index: 101;
+}
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background-color: #fff;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  z-index: 102;
+  display: none;
+  transition: all 0.25s ease;
+}
+.modal.show {
+  display: block;
+  transform: translate(-50%, -50%) scale(1);
+}
+.modal-overlay.show {
+  display: block;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+}
+.modal-body {
+  padding: 20px;
+}
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Forms inside modals */
+.modal-body form label {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.modal-body form input,
+.modal-body form textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  margin-top: 5px;
+  font-size: 0.9rem;
+}
+.modal-body form button {
+  margin-top: 15px;
+  width: 100%;
+}

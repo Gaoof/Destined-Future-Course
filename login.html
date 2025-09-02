@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login – YourBrand</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <div class="logo">YourBrand</div>
+        <nav class="main-nav">
+          <a href="index.html#philosophy">Philosophy</a>
+          <a href="index.html#education">Education</a>
+          <a href="index.html#cta">Act&nbsp;Now</a>
+          <button id="join-btn-login" class="primary-btn">Join&nbsp;Now</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="section">
+        <div class="container">
+          <div class="grid two-column">
+            <div class="card">
+              <h2>Login</h2>
+              <p class="placeholder-text"></p>
+              <form id="login-form">
+                <label>Email</label>
+                <input type="email" placeholder="" required />
+                <label>Password</label>
+                <input type="password" placeholder="" required />
+                <div class="align-between">
+                  <label><input type="checkbox" /> Remember me</label>
+                  <a href="#" class="reset-link">Forgot&nbsp;password?</a>
+                </div>
+                <button type="submit" class="primary-btn">Continue</button>
+              </form>
+              <div class="center-row small-text">
+                No account? <a href="#" class="join-link">Create&nbsp;one</a>
+              </div>
+              <div class="center-row small-text" style="margin-top:20px;">
+                — Or continue with —
+              </div>
+              <div class="btn-row" style="justify-content:center; margin-top:10px;">
+                <button type="button" class="ghost-btn">Google</button>
+                <button type="button" class="ghost-btn">Apple</button>
+              </div>
+            </div>
+            <div class="placeholder"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <div class="logo">YourBrand</div>
+        <div class="footer-links">
+          <a href="#" class="popup-link" data-popup="download">Download</a>
+          <a href="#" class="popup-link" data-popup="terms">Terms&nbsp;&amp;&nbsp;Conditions</a>
+          <a href="#" class="popup-link" data-popup="privacy">Privacy&nbsp;Policy</a>
+          <a href="#" class="popup-link" data-popup="about">About&nbsp;Us</a>
+          <a href="#" class="popup-link" data-popup="contact">Contact&nbsp;Us</a>
+        </div>
+      </div>
+      <div class="copy">
+        &copy; <span id="year"></span> YourBrand. All rights reserved.
+      </div>
+    </footer>
+
+    <!-- overlay and modals reused from index -->
+    <div id="modal-overlay" class="modal-overlay hidden"></div>
+    <!-- We will reuse the modals defined in index, but define only reset here for login-specific pop-up -->
+    <div id="modal-reset" class="modal hidden">
+      <div class="modal-header">
+        <h3>Reset Password</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label>Email</label>
+        <input type="email" placeholder="" />
+        <button class="primary-btn">Send&nbsp;Reset&nbsp;Link</button>
+      </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+      // login specific interactions
+      document.addEventListener("DOMContentLoaded", () => {
+        const joinBtnLogin = document.getElementById("join-btn-login");
+        if (joinBtnLogin) {
+          joinBtnLogin.addEventListener("click", () => {
+            // Reuse join modal from index by redirecting
+            window.location.href = "index.html#join";
+          });
+        }
+        // Reset password link
+        const resetLink = document.querySelector(".reset-link");
+        if (resetLink) {
+          resetLink.addEventListener("click", (e) => {
+            e.preventDefault();
+            // open reset modal
+            document.getElementById("modal-reset").classList.add("show");
+            document.getElementById("modal-overlay").classList.add("show");
+          });
+        }
+        // Close modals specific to login
+        document.querySelectorAll(".modal-close").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.getElementById("modal-reset").classList.remove("show");
+            document.getElementById("modal-overlay").classList.remove("show");
+          });
+        });
+        document.getElementById("modal-overlay").addEventListener("click", () => {
+          document.getElementById("modal-reset").classList.remove("show");
+          document.getElementById("modal-overlay").classList.remove("show");
+        });
+      });
+    </script>
+  </body>
+</html>
